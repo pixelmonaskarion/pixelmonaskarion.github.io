@@ -247,6 +247,15 @@ input::placeholder { color: rgba(246, 240, 225, .4); }
 @keyframes up { from { transform: translateY(40%); opacity: 0; } }
 @keyframes fade { from { opacity: 0; } }
 .cardsheet { display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: 6px; }
+.cardnav { display: flex; align-items: center; gap: 18px; margin-bottom: -4px; }
+.cardnav span { font: 600 15px var(--display); display: flex; flex-direction: column; align-items: center; min-width: 96px; line-height: 1.2; }
+.cardnav small { font: 400 11.5px var(--body); color: var(--muted); }
+.swipe { touch-action: pan-y; transition: transform .2s ease-out; will-change: transform; }
+.swipe.in-r { animation: inR .22s ease-out; }
+.swipe.in-l { animation: inL .22s ease-out; }
+@keyframes inR { from { transform: translateX(45%); opacity: 0; } }
+@keyframes inL { from { transform: translateX(-45%); opacity: 0; } }
+.btn.danger { color: #ffb4a6; box-shadow: inset 0 0 0 1.5px rgba(255, 140, 120, .45); }
 .acts { width: min(340px, 100%); display: flex; flex-direction: column; gap: 10px; }
 .actrow .btn { width: 100%; }
 .why { margin: 5px 2px 0; font-size: 13px; color: #ffb4a6; text-align: center; }
@@ -306,7 +315,7 @@ input::placeholder { color: rgba(246, 240, 225, .4); }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ───────── home ───────── */
-.home { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; padding: calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 24px); }
+.home { overflow-x: clip; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; padding: calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 24px); }
 .hero { width: 100%; max-width: 560px; display: flex; flex-direction: column; align-items: center; }
 .fan { position: relative; height: 236px; width: 100%; margin-top: 6px; }
 .fan-c { position: absolute; left: 50%; top: 10px; transform-origin: 50% 130%; }
@@ -2814,27 +2823,27 @@ var qrcode = function() {
 
   // ───────────── PRODUCERS ─────────────
   S('bluestem', 'Big Bluestem', 'Andropogon gerardii', 'P', '🌾', 'grassland', {
-    need: 'P0-5', cost: 'P1', n: 3, starter: true,
+    need: 'P0-5', cost: 'P1', n: 5, starter: true,
     ab: { name: 'Deep Roots', k: 'gain', gain: 'P1' },
     fact: 'Its roots can reach about 10 feet deep, helping prairies survive drought and fire.' });
   S('clover', 'White Clover', 'Trifolium repens', 'P', '🍀', 'grassland', {
-    need: 'P0-6', cost: 'P1', n: 3, starter: true,
+    need: 'P0-6', cost: 'P1', n: 5, starter: true,
     traits: [T.bonus('P1')],
     fact: 'Bacteria in its root nodules turn nitrogen from the air into natural fertilizer.' });
   S('dandelion', 'Common Dandelion', 'Taraxacum officinale', 'P', '🌼', 'grassland', {
-    need: 'P0-6', cost: 'P0', n: 3, starter: true,
+    need: 'P0-6', cost: 'P0', n: 5, starter: true,
     ab: { name: 'Seed Parachutes', k: 'forage', types: 'P', cost: 'P1' },
     fact: 'One puffball holds around 150 seeds, each with its own tiny parachute.' });
   S('duckweed', 'Common Duckweed', 'Lemna minor', 'P', '🍃', 'wetland', {
-    need: 'P0-4', cost: 'P0', n: 2, starter: true,
+    need: 'P0-4', cost: 'P0', n: 4, starter: true,
     traits: [T.bonus('P1'), T.fragile],
     fact: 'One of the fastest-growing plants on Earth — it can double in about two days.' });
   S('acorn', 'Acorn', 'Quercus alba (seed)', 'P', '🌰', 'forest', {
-    need: 'P0-6', cost: 'P1', n: 3, juv: true,
+    need: 'P0-6', cost: 'P1', n: 4, juv: true,
     traits: [T.camo],
     fact: 'A big oak can drop thousands of acorns in a good "mast" year.' });
   S('sapling', 'Oak Sapling', 'Quercus alba (young)', 'P', '🌱', 'forest', {
-    need: 'P1-6', cost: 'P2', n: 2, from: 'acorn', juv: true,
+    need: 'P1-6', cost: 'P2', n: 3, from: 'acorn', juv: true,
     traits: [T.bonus('P1')],
     fact: 'Young oaks pour their early energy into a deep taproot.' });
   S('oak', 'White Oak', 'Quercus alba', 'P', '🌳', 'forest', {
@@ -2843,11 +2852,11 @@ var qrcode = function() {
     ab: { name: 'Acorn Feast', k: 'gain', gain: 'C2', cost: 'P1' },
     fact: 'Oaks host more caterpillar species than almost any other North American tree.' });
   S('kelp', 'Giant Kelp', 'Macrocystis pyrifera', 'P', '🌿', 'ocean', {
-    need: 'P0-5', cost: 'P1', n: 2,
+    need: 'P0-5', cost: 'P1', n: 4,
     traits: [T.bonus('P1'), T.fragile],
     fact: 'It can grow up to 2 feet in a single day.' });
   S('phyto', 'Phytoplankton', 'Diatoms (Bacillariophyta)', 'P', '🦠', 'ocean', {
-    need: 'P0-9', cost: 'P0', n: 3,
+    need: 'P0-9', cost: 'P0', n: 4,
     traits: [T.fragile],
     ab: { name: 'Bloom', k: 'gain', gain: 'P1' },
     fact: 'These microscopic drifters make roughly half of the oxygen on Earth.' });
@@ -2856,7 +2865,7 @@ var qrcode = function() {
     traits: [T.bonus('P2'), T.invasive('P')],
     fact: 'It can shoot up nearly 3 feet in a day, crowding out other plants.' });
   S('blueberry', 'Lowbush Blueberry', 'Vaccinium angustifolium', 'P', '🫐', 'forest', {
-    need: 'P1-6', cost: 'P2', n: 2,
+    need: 'P1-6', cost: 'P2', n: 3,
     ab: { name: 'Berry Season', k: 'gain', gain: 'C2', cost: 'P1' },
     fact: 'Bears, birds and foxes feast on its berries and spread the seeds.' });
   S('apple', 'Wild Apple', 'Malus sieversii', 'P', '🍎', 'forest', {
@@ -2864,15 +2873,15 @@ var qrcode = function() {
     ab: { name: 'Fallen Fruit', k: 'forage', types: 'C' },
     fact: 'This Central Asian tree is the main wild ancestor of the apples we eat.' });
   S('saguaro', 'Saguaro Cactus', 'Carnegiea gigantea', 'P', '🌵', 'desert', {
-    need: 'P0-2', cost: 'P1', n: 2,
+    need: 'P0-2', cost: 'P1', n: 3,
     traits: [T.armored, T.bonus('C1')],
     fact: 'It can live 150+ years and gives homes to woodpeckers and tiny elf owls.' });
   S('lily', 'White Water Lily', 'Nymphaea odorata', 'P', '🪷', 'wetland', {
-    need: 'P1-6', cost: 'P1', n: 2,
+    need: 'P1-6', cost: 'P1', n: 3,
     ab: { name: 'Lily Pads', k: 'gain', gain: 'P1 C1', cost: 'P1' },
     fact: 'Its floating pads shade the water and give frogs a place to hunt.' });
   S('maple', 'Sugar Maple', 'Acer saccharum', 'P', '🍁', 'forest', {
-    need: 'P2-8', cost: 'P3', n: 2,
+    need: 'P2-8', cost: 'P3', n: 3,
     traits: [T.bonus('P1')],
     ab: { name: 'Sap Run', k: 'gain', gain: 'P2' },
     fact: 'About 40 gallons of sap boil down to one gallon of maple syrup.' });
@@ -2885,7 +2894,7 @@ var qrcode = function() {
     ab: { name: 'Snap Shut', k: 'hunt', types: 'C', cost: 'P2' },
     fact: 'Its trap snaps shut when its trigger hairs are touched twice in a row.' });
   S('sunflower', 'Common Sunflower', 'Helianthus annuus', 'P', '🌻', 'grassland', {
-    need: 'P1-6', cost: 'P1', n: 2,
+    need: 'P1-6', cost: 'P1', n: 3,
     ab: { name: 'Follow the Sun', k: 'scout', n: 3, cost: 'P1' },
     fact: 'Young sunflowers turn to follow the sun across the sky each day.' });
 
@@ -2895,7 +2904,7 @@ var qrcode = function() {
     traits: [T.bonus('P1', 'P', 2)],
     fact: 'Pollinators like bees help produce about a third of the food we eat.' });
   S('caterpillar', 'Monarch Caterpillar', 'Danaus plexippus (larva)', 'C', '🐛', 'grassland', {
-    need: 'P1-6', cost: 'P1', n: 3, juv: true,
+    need: 'P1-6', cost: 'P1', n: 4, juv: true,
     traits: [T.upkeep('P1')],
     fact: 'It eats only milkweed and stores the toxins so predators leave it alone.' });
   S('monarch', 'Monarch Butterfly', 'Danaus plexippus', 'C', '🦋', 'grassland', {
@@ -2903,7 +2912,7 @@ var qrcode = function() {
     traits: [T.armored, T.bonus('P1')],
     fact: 'Eastern monarchs fly up to 3,000 miles to spend winter in the mountains of Mexico.' });
   S('rabbit', 'Eastern Cottontail', 'Sylvilagus floridanus', 'C', '🐇', 'grassland', {
-    need: 'P2-7', cost: 'P1', n: 3,
+    need: 'P2-7', cost: 'P1', n: 4,
     ab: { name: 'Multiply', k: 'gain', gain: 'C2', cost: 'P1' },
     fact: 'A female can raise several litters a year — food for nearly every predator around.' });
   S('deer', 'White-tailed Deer', 'Odocoileus virginianus', 'C', '🦌', 'forest', {
@@ -2916,7 +2925,7 @@ var qrcode = function() {
     ab: { name: 'Forgotten Cache', k: 'scavenge', types: 'P' },
     fact: 'Squirrels forget many of the nuts they bury — and accidentally plant trees.' });
   S('mouse', 'Deer Mouse', 'Peromyscus maniculatus', 'C', '🐁', 'grassland', {
-    need: 'P1-6', cost: 'P1', n: 3,
+    need: 'P1-6', cost: 'P1', n: 4,
     traits: [T.camo],
     fact: 'One of the most widespread mammals in North America.' });
   S('bison', 'American Bison', 'Bison bison', 'C', '🦬', 'grassland', {
@@ -2925,10 +2934,10 @@ var qrcode = function() {
     ab: { name: 'Stampede', k: 'hunt', types: 'R', cost: 'C2' },
     fact: 'Bison grazing and wallowing create patchy habitats that boost prairie diversity.' });
   S('tadpole', 'Bullfrog Tadpole', 'Lithobates catesbeianus (larva)', 'C', '🐸', 'wetland', {
-    need: 'P1-6', cost: 'P1', n: 2, juv: true,
+    need: 'P1-6', cost: 'P1', n: 3, juv: true,
     fact: 'Bullfrog tadpoles can take up to three years to turn into frogs.' });
   S('krill', 'Antarctic Krill', 'Euphausia superba', 'C', '🦐', 'ocean', {
-    need: 'P1-10', cost: 'P1', n: 2,
+    need: 'P1-10', cost: 'P1', n: 3,
     traits: [T.bonus('C1'), T.fragile],
     fact: 'All the krill together may outweigh every person on Earth.' });
   S('turtle', 'Green Sea Turtle', 'Chelonia mydas', 'C', '🐢', 'ocean', {
@@ -2941,7 +2950,7 @@ var qrcode = function() {
     traits: [T.bonus('C2'), T.upkeep('P2')],
     fact: 'Pandas spend up to 14 hours a day eating bamboo.' });
   S('salmonfry', 'Salmon Fry', 'Oncorhynchus nerka (juvenile)', 'C', '🐟', 'river', {
-    need: 'P1-6', cost: 'P1', n: 2, juv: true,
+    need: 'P1-6', cost: 'P1', n: 3, juv: true,
     fact: 'Young sockeye spend one to three years in lakes before heading to sea.' });
   S('hummingbird', 'Ruby-throated Hummingbird', 'Archilochus colubris', 'C', '🐦', 'forest', {
     need: 'P2-7', cost: 'P2', n: 2,
@@ -2954,7 +2963,7 @@ var qrcode = function() {
     ab: { name: 'Build a Dam', k: 'refresh', gain: 'C1' },
     fact: 'Beaver dams make ponds and wetlands used by fish, birds and frogs.' });
   S('grasshopper', 'Two-striped Grasshopper', 'Melanoplus bivittatus', 'C', '🦗', 'grassland', {
-    need: 'P1-7', cost: 'P1', n: 2,
+    need: 'P1-7', cost: 'P1', n: 3,
     traits: [T.fragile],
     ab: { name: 'Swarm', k: 'hunt', types: 'P', cost: 'P1' },
     fact: 'Big grasshopper outbreaks can strip fields bare.' });
@@ -3040,54 +3049,54 @@ var qrcode = function() {
 
   // ───────────── APEXES ─────────────
   S('wolf', 'Gray Wolf', 'Canis lupus', 'A', '🐺', 'forest', {
-    need: 'C3+ R1-4', cost: 'R3', n: 1, from: 'wolfpup',
+    need: 'C4-6 R2-4', cost: 'R3', n: 1, from: 'wolfpup',
     traits: [T.bonus('P2')],
     ab: { name: 'Pack Hunt', k: 'hunt', types: 'CR', cost: 'R1' },
     fact: 'Wolves returning to Yellowstone helped willows, beavers and songbirds recover.' });
   S('grizzly', 'Grizzly Bear', 'Ursus arctos horribilis', 'A', '🐻', 'forest', {
-    need: 'P3+ C2+ A0-0', cost: 'R3', n: 1, from: 'cub',
+    need: 'P4-7 C3-5 A0-0', cost: 'R3', n: 1, from: 'cub',
     traits: [T.upkeep('C1')],
     ab: { name: 'Salmon Run', k: 'gain', gain: 'R2' },
     fact: 'Before hibernating, grizzlies can eat tens of thousands of calories a day.' });
   S('eagle', 'Bald Eagle', 'Haliaeetus leucocephalus', 'A', '🦅', 'river', {
-    need: 'C2+ R1-5', cost: 'R3', n: 1, from: 'eaglet',
+    need: 'C3-5 R2-4', cost: 'R3', n: 1, from: 'eaglet',
     ab: { name: 'Fish Pirate', k: 'drain', type: 'predator', amount: 2 },
     fact: 'Bald eagles often steal fish from ospreys instead of catching their own.' });
   S('orca', 'Orca', 'Orcinus orca', 'A', '🐋', 'ocean', {
-    need: 'C2+ R2-6', cost: 'R4', n: 1,
+    need: 'C3-5 R3-5', cost: 'R4', n: 1,
     traits: [T.armored],
     ab: { name: 'Pod Hunt', k: 'hunt', types: 'RA', cost: 'R2' },
     fact: 'Orca pods pass down hunting techniques like family traditions.' });
   S('shark', 'Great White Shark', 'Carcharodon carcharias', 'A', '🦈', 'ocean', {
-    need: 'C3+ R1-5 A0-1', cost: 'R3', n: 1,
+    need: 'C4-6 R2-4 A0-1', cost: 'R3', n: 1,
     traits: [T.roamer],
     ab: { name: 'Ambush', k: 'hunt', types: 'R', cost: 'R1' },
     fact: 'Great whites can sense the tiny electric fields given off by hidden prey.' });
   S('puma', 'Mountain Lion', 'Puma concolor', 'A', '🐆', 'mountain', {
-    need: 'C3-10 R0-2 A0-0', cost: 'R3', n: 1,
+    need: 'C4-6 R1-3 A0-0', cost: 'R3', n: 1,
     traits: [T.camo],
     ab: { name: 'Pounce', k: 'hunt', types: 'C' },
     fact: 'Cougar, puma, panther — it holds the record for the most common names of any animal.' });
   S('tiger', 'Bengal Tiger', 'Panthera tigris tigris', 'A', '🐅', 'jungle', {
-    need: 'C4-12 R0-3 A0-0', cost: 'R4', n: 1,
+    need: 'C5-7 R2-4 A0-0', cost: 'R4', n: 1,
     traits: [T.upkeep('C1')],
     ab: { name: 'Stalk', k: 'hunt', types: 'CR' },
     fact: "Every tiger's stripe pattern is unique, like a fingerprint." });
   S('lion', 'African Lion', 'Panthera leo', 'A', '🦁', 'savanna', {
-    need: 'C4+ A0-1', cost: 'R3 C2', n: 1,
+    need: 'C5-7 R1-3 A0-1', cost: 'R3 C2', n: 1,
     ab: { name: 'Pride', k: 'gain', gain: 'A1', cost: 'C2' },
     fact: 'Lions are the most social big cats, living in family groups called prides.' });
   S('croc', 'Saltwater Crocodile', 'Crocodylus porosus', 'A', '🐊', 'river', {
-    need: 'C2-9 R1-4', cost: 'R3', n: 1,
-    traits: [T.armored, T.upkeep('C1')],
+    need: 'C3-5 R2-4', cost: 'R3', n: 1,
+    traits: [T.upkeep('C1')],
     ab: { name: 'Death Roll', k: 'hunt', types: 'CRA', cost: 'A1' },
     fact: 'It has the strongest bite ever measured in a living animal.' });
   S('komodo', 'Komodo Dragon', 'Varanus komodoensis', 'A', '🦎', 'island', {
-    need: 'C3-9 A0-0', cost: 'R3', n: 1,
+    need: 'C3-5 R1-3 A0-0', cost: 'R3', n: 1,
     ab: { name: 'Venom Bite', k: 'hunt', types: 'C', gain: 'R1', cost: 'C1' },
     fact: "The world's largest lizard, with venom glands in its lower jaw." });
   S('polarbear', 'Polar Bear', 'Ursus maritimus', 'A', '🐻‍❄️', 'arctic', {
-    need: 'C2+ R1-4 A0-0', cost: 'R3', n: 1,
+    need: 'C3-5 R2-4 A0-0', cost: 'R3', n: 1,
     traits: [T.fragile],
     ab: { name: 'Sea-Ice Hunt', k: 'hunt', types: 'R' },
     fact: 'Polar bears rely on sea ice as a platform for hunting seals.' });
@@ -3326,6 +3335,12 @@ var qrcode = function() {
     if (!neighbors(s, pid).includes(fromPid) && !hasTrait(inst.cid, 'roamer')) return 'Only species from your neighbors can migrate to you.';
     if (thriving(inst, from.eco)) return `It's thriving in ${from.name}'s ecosystem.`;
     if (!meets(inst.cid, me.eco)) return 'Your ecosystem needs ' + needReason(inst.cid, me.eco);
+    return null;
+  }
+  function checkRelease(s, pid, uid) {
+    const e = turnErr(s, pid); if (e) return e;
+    const me = P(s, pid);
+    if (!me || !me.eco.some((i) => i.uid === uid)) return 'That species is not in your ecosystem.';
     return null;
   }
   function abilityTargets(s, pid, uid) {
@@ -3663,6 +3678,14 @@ var qrcode = function() {
         }
         break;
       }
+      case 'release': {
+        if ((e = checkRelease(s, pid, a.uid))) return fail(e);
+        const inst = me.eco.find((i) => i.uid === a.uid);
+        discardFromEco(s, me, inst);
+        log(s, `🗑️ ${me.name} destroyed their own ${CARDS[inst.cid].emoji} ${CARDS[inst.cid].name}.`, { pid });
+        ev.push({ k: 'release', pid, cid: inst.cid });
+        break;
+      }
       case 'scoutPick': {
         if (!s.pending || s.pending.pid !== pid) return fail('Nothing to choose.');
         const cards = s.pending.cards;
@@ -3734,15 +3757,35 @@ var qrcode = function() {
       ok.sort((x, y) => TYPE_W[CARDS[y.cid].type] - TYPE_W[CARDS[x.cid].type]);
       return { type: 'scoutPick', uid: ok[0] ? ok[0].uid : null };
     }
+    const wsum = (eco) => eco.filter((i) => thriving(i, eco)).reduce((a, i) => a + TYPE_W[CARDS[i.cid].type] * (CARDS[i.cid].type === 'apex' ? 1 + (i.streak || 0) : 1), 0);
     const base = thriveScore(me.eco);
+    const wbase = wsum(me.eco);
     // evolve whenever possible
     for (const i of s.pool) if (!checkEvolve(s, pid, i.uid)) return { type: 'evolve', uid: i.uid };
+    // trim a kind that pushes a struggling apex over its range
+    for (const ap of me.eco) {
+      if (CARDS[ap.cid].type !== 'apex' || thriving(ap, me.eco)) continue;
+      const over = needStatus(ap.cid, me.eco, ap.uid).find((r) => r.have > r.max);
+      const under = needStatus(ap.cid, me.eco, ap.uid).filter((r) => r.have < r.min);
+      if (!over || under.length) continue;
+      const pool = me.eco.filter((i) => i !== ap && CARDS[i.cid].type === over.type);
+      pool.sort((x, y) => (thriving(x, me.eco) - thriving(y, me.eco)) || (wsum(me.eco.filter((z) => z !== y)) - wsum(me.eco.filter((z) => z !== x))));
+      if (pool[0]) return { type: 'release', uid: pool[0].uid };
+    }
+    // destroy a species when removing it lets more of the ecosystem thrive
+    let cut = null, cutV = 0.01;
+    for (const i of me.eco) {
+      if (CARDS[i.cid].type === 'apex' && thriving(i, me.eco)) continue;
+      const v = wsum(me.eco.filter((x) => x !== i)) - wbase;
+      if (v > cutV) { cutV = v; cut = i; }
+    }
+    if (cut) return { type: 'release', uid: cut.uid };
     // take the best card that improves the ecosystem
     let best = null, bestV = 0.5;
     for (const i of s.pool) {
       if (checkTake(s, pid, i.uid)) continue;
-      const after = thriveScore(me.eco.concat([{ uid: '_x', cid: i.cid }]));
-      const v = (after - base) * TYPE_W[CARDS[i.cid].type] - TYPES.reduce((a, t) => a + (CARDS[i.cid].cost[t] || 0), 0) * 0.15;
+      const after = me.eco.concat([{ uid: '_x', cid: i.cid }]);
+      const v = wsum(after) - wbase - TYPES.reduce((a, t) => a + (CARDS[i.cid].cost[t] || 0), 0) * 0.15;
       if (v > bestV) { bestV = v; best = i; }
     }
     if (best) return { type: 'take', uid: best.uid };
@@ -3752,8 +3795,7 @@ var qrcode = function() {
       if (nid === pid) continue;
       for (const i of q.eco) {
         if (checkMigrate(s, pid, nid, i.uid)) continue;
-        const after = thriveScore(me.eco.concat([i]));
-        if (after > base) return { type: 'migrate', from: nid, uid: i.uid };
+        if (wsum(me.eco.concat([i])) > wbase) return { type: 'migrate', from: nid, uid: i.uid };
       }
     }
     // use an ability
@@ -3786,7 +3828,7 @@ var qrcode = function() {
 
   const api = {
     DEFAULTS, AVATARS, COLORS, newGame, addPlayer, act, publicState, cur, P, counts, needStatus, meets, thriving,
-    needReason, canPay, totalTokens, neighbors, checkTake, checkEvolve, evolveTarget, checkMigrate, checkAbility,
+    needReason, canPay, totalTokens, neighbors, turnErr, checkRelease, checkTake, checkEvolve, evolveTarget, checkMigrate, checkAbility,
     abilityTargets, hasTrait, isGuarded, botAction, zero, projectGain, upkeepDue,
   };
   root.ThriveEngine = api;
@@ -4379,9 +4421,38 @@ var qrcode = function() {
     return html`<div class="actrow"><button class=${'btn ' + (kind || 'primary')} disabled=${!!err} onClick=${onClick}>${label}</button>${err && !hideErr ? html`<p class="why">${rich(err)}</p>` : ''}</div>`;
   }
 
+  // cards you can swipe through from the one you opened, in on-screen order
+  function siblings(g, m) {
+    switch (m.ctx) {
+      case 'eco': { const p = g && E.P(g, m.pid); return p ? ROWS.flatMap((t) => p.eco.filter((i) => CARDS[i.cid].type === t)).map((i) => i.uid) : []; }
+      case 'pool': return g ? g.pool.map((i) => i.uid) : [];
+      case 'discard': return g ? [...g.discard].reverse().map((i) => i.uid) : [];
+      case 'scout': return g && g.pending ? g.pending.cards.map((i) => i.uid) : [];
+      case 'guide': return m.ids || ORDER;
+    }
+    return [];
+  }
+  const keyOf = (m) => (m.ctx === 'guide' ? m.cid : m.uid);
+  function stepCard(m, dir) {
+    if (!m || m.k !== 'card') return;
+    const list = siblings(store.s.game, m);
+    const ix = list.indexOf(keyOf(m));
+    if (ix < 0 || list.length < 2) return;
+    const next = list[(ix + dir + list.length) % list.length];
+    openModal(Object.assign({}, m, m.ctx === 'guide' ? { cid: next } : { uid: next }, { dir }));
+  }
+
   function CardSheet({ m }) {
     const st = useStore();
     const { g, actor, myTurn } = useCtx(st);
+    const box = useRef();
+    const t0 = useRef(null);
+    useEffect(() => { const b = box.current && box.current.closest('.sheet-body'); if (b) b.scrollTop = 0; }, [keyOf(m)]);
+    useEffect(() => {
+      const k = (e) => { if (e.key === 'ArrowLeft') stepCard(store.s.modal, -1); else if (e.key === 'ArrowRight') stepCard(store.s.modal, 1); };
+      window.addEventListener('keydown', k);
+      return () => window.removeEventListener('keydown', k);
+    }, []);
     let inst = null, owner = null;
     const ctx = m.ctx;
     if (ctx === 'pool') inst = g.pool.find((i) => i.uid === m.uid);
@@ -4391,15 +4462,17 @@ var qrcode = function() {
     const cid = inst ? inst.cid : m.cid;
     if (!cid || (ctx !== 'guide' && !inst)) return html`<p class="muted center">That card has moved on.</p>`;
     const c = CARDS[cid];
-    const actorP = E.P(g, actor);
+    const actorP = g ? E.P(g, actor) : null;
     const needEco = owner ? owner.eco : actorP ? actorP.eco : null;
     const excl = owner ? inst.uid : undefined;
+    const gate = !g || ctx === 'guide' ? null : myTurn ? null : g.phase === 'playing' ? 'Wait for your turn.' : 'The game is over.';
     const rows = [];
+    let buttons = 0;
+    const B = (o) => { buttons++; return html`<${Btn} ...${o} err=${gate || o.err} hideErr=${!!gate} />`; };
     if (ctx === 'pool') {
       const evoErr = c.from ? E.checkEvolve(g, actor, inst.uid) : 'x';
-      if (c.from && !evoErr) rows.push(html`<${Btn} label=${'✨ Evolve your ' + CARDS[c.from].name + ' (free)'} onClick=${() => { act({ type: 'evolve', uid: inst.uid }); closeModal(); }} />`);
-      const err = E.checkTake(g, actor, inst.uid);
-      rows.push(html`<${Btn} kind=${c.from && !evoErr ? 'ghost' : 'primary'} label=${html`Discover · pay <${Cost} cost=${c.cost} />`} err=${err} onClick=${() => { act({ type: 'take', uid: inst.uid }); closeModal(); }} />`);
+      if (c.from && !evoErr) rows.push(B({ label: '✨ Evolve your ' + CARDS[c.from].name + ' (free)', onClick: () => { act({ type: 'evolve', uid: inst.uid }); closeModal(); } }));
+      rows.push(B({ kind: c.from && !evoErr ? 'ghost' : 'primary', label: html`Discover · pay <${Cost} cost=${c.cost} />`, err: E.checkTake(g, actor, inst.uid), onClick: () => { act({ type: 'take', uid: inst.uid }); closeModal(); } }));
       if (c.from && evoErr && myTurn) rows.push(html`<p class="why soft">Evolve: ${rich(evoErr)}</p>`);
     }
     if (ctx === 'eco' && owner) {
@@ -4409,20 +4482,49 @@ var qrcode = function() {
         ? html`✓ Thriving${mine ? html` — earns <${Tok} t=${c.type} n=${1} plus /> at the end of your turn` : ` in ${owner.name}'s ecosystem`}`
         : html`✗ Struggling — needs ${rich(E.needReason(cid, owner.eco, inst.uid))}`}</p>`);
       if (mine && c.ability) {
-        const err = E.checkAbility(g, actor, inst.uid);
-        rows.push(html`<${Btn} label=${html`⚡ Use ${c.ability.name}${TYPES.some((t) => c.ability.cost[t]) ? html` · pay <${Cost} cost=${c.ability.cost} />` : ''}`} err=${err} onClick=${() => {
+        rows.push(B({ label: html`⚡ Use ${c.ability.name}${TYPES.some((t) => c.ability.cost[t]) ? html` · pay <${Cost} cost=${c.ability.cost} />` : ''}`, err: E.checkAbility(g, actor, inst.uid), onClick: () => {
           const t = E.abilityTargets(g, actor, inst.uid);
           if (!t) { act({ type: 'ability', uid: inst.uid }); closeModal(); }
           else openModal({ k: 'target', uid: inst.uid, back: m });
-        }} />`);
+        } }));
+      }
+      if (mine) {
+        rows.push(B({ kind: 'ghost danger', label: '🗑️ Destroy this species', err: E.checkRelease(g, actor, inst.uid), onClick: () => ask(`Destroy your ${c.name}? It goes to the discard pile. Handy when too many of one kind are making others struggle.`, 'Destroy', () => act({ type: 'release', uid: inst.uid }), m) }));
       }
       if (!mine && actorP) {
         const err = E.checkMigrate(g, actor, owner.id, inst.uid);
-        rows.push(html`<${Btn} label="🧭 Migrate it to your ecosystem" err=${err} kind=${err ? 'ghost' : 'primary'} onClick=${() => { act({ type: 'migrate', from: owner.id, uid: inst.uid }); closeModal(); }} />`);
+        rows.push(B({ kind: err || gate ? 'ghost' : 'primary', label: '🧭 Migrate it to your ecosystem', err, onClick: () => { act({ type: 'migrate', from: owner.id, uid: inst.uid }); closeModal(); } }));
       }
     }
+    if (gate && buttons) rows.push(html`<p class="why soft">${gate}</p>`);
+    const list = siblings(g, m);
+    const ix = list.indexOf(keyOf(m));
+    const total = ix < 0 ? 0 : list.length;
+    const onStart = (e) => { const t = e.touches[0]; t0.current = { x: t.clientX, y: t.clientY, h: null }; };
+    const onMove = (e) => {
+      const s0 = t0.current;
+      if (!s0 || total < 2) return;
+      const t = e.touches[0], dx = t.clientX - s0.x, dy = t.clientY - s0.y;
+      if (s0.h === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) s0.h = Math.abs(dx) > Math.abs(dy);
+      if (s0.h && box.current) { box.current.style.transition = 'none'; box.current.style.transform = `translateX(${dx * 0.85}px) rotate(${dx * 0.02}deg)`; }
+    };
+    const onEnd = (e) => {
+      const s0 = t0.current;
+      t0.current = null;
+      if (!s0) return;
+      const dx = e.changedTouches[0].clientX - s0.x;
+      if (box.current) { box.current.style.transition = ''; box.current.style.transform = ''; }
+      if (s0.h && Math.abs(dx) > 50 && total > 1) stepCard(m, dx < 0 ? 1 : -1);
+    };
     return html`<div class="cardsheet">
-      <${FullCard} cid=${cid} eco=${ctx === 'guide' ? (actorP ? actorP.eco : null) : needEco} exclude=${excl} inst=${inst} streakTo=${g && g.settings.streakToWin} />
+      ${total > 1 ? html`<div class="cardnav">
+        <button class="ico" aria-label="Previous card" onClick=${() => stepCard(m, -1)}>‹</button>
+        <span>${ix + 1} / ${total}<small>swipe to browse</small></span>
+        <button class="ico" aria-label="Next card" onClick=${() => stepCard(m, 1)}>›</button>
+      </div>` : ''}
+      <div class=${'swipe' + (m.dir > 0 ? ' in-r' : m.dir < 0 ? ' in-l' : '')} key=${keyOf(m)} ref=${box} onTouchStart=${onStart} onTouchMove=${onMove} onTouchEnd=${onEnd} onTouchCancel=${onEnd}>
+        <${FullCard} cid=${cid} eco=${ctx === 'guide' ? (actorP ? actorP.eco : null) : needEco} exclude=${excl} inst=${inst} streakTo=${g && g.settings.streakToWin} />
+      </div>
       <div class="acts">${rows}</div>
     </div>`;
   }
@@ -4513,15 +4615,15 @@ var qrcode = function() {
     return html`<div>${list.length ? html`<div class="tcards wrap">${list.map((i) => html`<${MidCard} key=${i.uid} cid=${i.cid} eco=${me ? me.eco : null} onClick=${() => openModal({ k: 'card', ctx: 'discard', uid: i.uid, back: { k: 'discard' } })} />`)}</div>` : html`<p class="muted center">Nothing here yet.</p>`}</div>`;
   }
 
-  function GuideSheet() {
-    const [f, setF] = useState('all');
+  function GuideSheet({ m }) {
+    const [f, setF] = useState((m && m.f) || 'all');
     const st = useStore();
     const { g, actor } = useCtx(st);
     const me = g && E.P(g, actor);
     const ids = ORDER.filter((id) => f === 'all' || CARDS[id].type === f);
     return html`<div>
       <div class="seg">${['all', ...TYPES].map((t) => html`<button class=${f === t ? 'on' : ''} onClick=${() => setF(t)}>${t === 'all' ? 'All ' + ORDER.length : TYPE_INFO[t].icon + ' ' + TYPE_INFO[t].plural}</button>`)}</div>
-      <div class="tcards wrap">${ids.map((id) => html`<${MidCard} key=${id} cid=${id} eco=${me ? me.eco : null} onClick=${() => openModal({ k: 'card', ctx: 'guide', cid: id, back: { k: 'guide' } })} />`)}</div>
+      <div class="tcards wrap">${ids.map((id) => html`<${MidCard} key=${id} cid=${id} eco=${me ? me.eco : null} onClick=${() => openModal({ k: 'card', ctx: 'guide', cid: id, ids, back: { k: 'guide', f, back: m && m.back } })} />`)}</div>
     </div>`;
   }
 
@@ -4591,6 +4693,7 @@ var qrcode = function() {
         <li><b>Discover</b> any number of cards from the Discovery Pool. Your ecosystem must meet the card's needs, and you pay its cost in tokens.</li>
         <li><b>Evolve</b>: if a card in the pool evolves from a species you have (Caterpillar → Monarch, Wolf Pup → Gray Wolf…), swap it in for free — no needs or cost.</li>
         <li><b>Migrate</b> a species from a neighbor (the players on either side of you) if it's struggling with them and would thrive with you. Camouflaged species never migrate.</li>
+        <li><b>Destroy</b> any of your own species (open it and tap 🗑️). Useful when too many of one kind are making others struggle.</li>
         <li><b>Use one ability</b> (⚡) from any of your species. Some cost tokens. Abilities can hunt other players' species, steal tokens, or grab cards from the pool, deck or discard pile.</li>
       </ul>
       <h4>End of your turn</h4>
@@ -4624,14 +4727,14 @@ var qrcode = function() {
       case 'target': title = 'Choose a target'; body = html`<${TargetSheet} m=${m} />`; break;
       case 'player': { const p = E.P(st.game, m.pid); title = p ? `${p.name}'s ecosystem` : ''; body = html`<${PlayerSheet} m=${m} />`; break; }
       case 'discard': title = 'Discard pile'; body = html`<${DiscardSheet} />`; break;
-      case 'guide': title = 'Field guide'; body = html`<${GuideSheet} />`; break;
+      case 'guide': title = 'Field guide'; body = html`<${GuideSheet} m=${m} />`; break;
       case 'rules': title = 'How to play'; body = html`<${Rules} />`; break;
       case 'log': title = 'Game log'; body = html`<${LogSheet} />`; break;
       case 'menu': title = 'Menu'; body = html`<${MenuSheet} />`; break;
       case 'room': title = 'Invite players'; body = html`<${RoomSheet} />`; break;
       case 'confirm': title = 'Are you sure?'; body = html`<${ConfirmSheet} m=${m} />`; break;
     }
-    return html`<div class="scrim" onClick=${closeModal}><div class=${'sheet sh-' + m.k} onClick=${(e) => e.stopPropagation()}>
+    return html`<div class="scrim" onClick=${closeModal}><div class=${'sheet sh-' + m.k} key=${m.k + (m.ctx || '')} onClick=${(e) => e.stopPropagation()}>
       <div class="sheet-bar">${m.back ? html`<button class="ico" aria-label="Back" onClick=${() => openModal(m.back)}>‹</button>` : html`<span class="ico-sp"></span>`}<h3>${title}</h3><button class="ico" aria-label="Close" onClick=${closeModal}>✕</button></div>
       <div class="sheet-body">${body}</div>
     </div></div>`;
